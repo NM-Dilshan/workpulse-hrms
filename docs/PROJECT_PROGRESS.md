@@ -1,9 +1,9 @@
 # WorkPulse development progress
 
 - **Part 01** Project Setup, Architecture and Design System — Complete
-- **Part 02** MongoDB Connection and Database Models — Pending
-- **Part 03** Authentication and Security Backend — Pending
-- **Part 04** Login and Change Password UI — Pending
+- **Part 02** MongoDB Connection and Database Models — Complete
+- **Part 03** Authentication and Security Backend — Implementation and isolated verification complete. Administrator seeded by the user. Local startup requires a valid JWT_SECRET. See [authentication](AUTHENTICATION.md).
+- **Part 04** Login and Change Password UI — Complete. Verified in Chrome against isolated Express and MongoDB.
 - **Part 05** Application Layout and Navigation — Pending
 - **Part 06** Employee Management APIs — Pending
 - **Part 07** Employee Management UI — Pending

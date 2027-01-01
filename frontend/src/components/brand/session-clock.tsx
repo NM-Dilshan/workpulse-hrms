@@ -6,12 +6,12 @@ export function SessionClock() {
   return (
     <div
       aria-hidden
-      className="grid min-h-[min(92vw,30rem)] place-items-center overflow-hidden bg-primary text-lime"
+      className="grid w-full place-items-center text-lime [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
     >
       <MotionConfig reducedMotion="user">
         <svg
-          viewBox="0 0 600 680"
-          className="w-full max-w-[min(100%,29rem)] overflow-visible lg:max-w-none"
+          viewBox="0 64 600 552"
+          className="w-full max-w-[min(46vw,65svh,780px)] overflow-visible"
           fill="none"
           stroke="currentColor"
         >
@@ -33,7 +33,7 @@ export function SessionClock() {
             stroke="none"
           />
           <g transform="translate(300 340)">
-            {[128, 186, 226, 265, 324, 393].map((r) => (
+            {[186, 232, 265, 324, 393].map((r) => (
               <circle key={r} r={r} opacity=".17" />
             ))}
             <path
@@ -96,6 +96,13 @@ export function SessionClock() {
               <text x="-133">09</text>
             </g>
             <circle r="100" strokeDasharray="1 6" opacity=".35" />
+            <path
+              d="M-34 57h14l6 12 9-28 10 28 7-15h22"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity=".72"
+            />
             <path
               d="M-71 -46L0 0 95 -90"
               strokeWidth="10"

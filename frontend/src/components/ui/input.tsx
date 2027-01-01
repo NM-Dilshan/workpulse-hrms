@@ -43,8 +43,12 @@ function Input({
         <button
           type="button"
           disabled={props.disabled}
-          className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-md text-primary"
-          aria-label={visible ? "Hide password" : "Show password"}
+          className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-md text-primary transition-colors duration-150 hover:bg-secondary aria-pressed:bg-secondary"
+          aria-label={
+            (visible ? "Hide " : "Show ") +
+            (props["aria-label"] ?? "password").toLowerCase()
+          }
+          aria-pressed={visible}
           onClick={() => setVisible(!visible)}
         >
           {visible ? <EyeOff size={18} /> : <Eye size={18} />}

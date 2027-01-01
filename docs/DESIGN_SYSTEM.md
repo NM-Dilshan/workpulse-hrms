@@ -1,6 +1,6 @@
 # WorkPulse design system
 
-The W pulse mark, fine time ticks and connected intervals express the rhythm of a working day. Use primary.svg on light surfaces, dark-background.svg on forest and compact.svg at small sizes. The preview dial is illustrative.
+The W pulse mark, fine time ticks and connected intervals express the rhythm of a working day. Use primary.svg on light surfaces, dark-background.svg on forest and compact.svg at small sizes. The authentication dial illustrates work intervals. Its rotating hand is decorative.
 
 ## Tokens
 
@@ -19,7 +19,7 @@ Use status -ink text on matching -soft fills. Use muted-foreground for small sup
 
 ## Composition
 
-Use Manrope for the wordmark and headings, Inter for body and controls. Reserve display type for the preview. Page titles scale from 28 to 40px, sections use 24px, cards 18px, body 16px, labels 14px and captions 12px. Use tabular figures for time and statistics.
+Use Manrope for the wordmark and headings, Inter for body and controls. Use compact headings on authentication forms. Page titles scale from 28 to 40px, sections use 24px, cards 18px, body 16px, labels 14px and captions 12px. Use tabular figures for time and statistics.
 
 Space elements in multiples of 4px. Radii sm, md, lg, xl and pill are 8, 12, 16, 24 and 9999px. Prefer medium controls, large panels, quiet borders and little shadow. Stack content first and switch to a 55/45 split at 1024px. Check 360 through 1920px and allow wrapping.
 
@@ -28,3 +28,9 @@ Space elements in multiples of 4px. Radii sm, md, lg, xl and pill are 8, 12, 16,
 Use forest for primary, accent for lime actions, outline for alternatives, ghost for low emphasis and destructive for irreversible actions. Disable busy actions and keep their text visible. Pair every field with a Label using htmlFor and id. Link errors via aria-describedby and aria-invalid. Use leadingIcon and togglePassword when useful. Use Lucide at 16–20px with consistent 2px strokes. Give icon-only actions accessible names and aim for 44px touch areas.
 
 Keep keyboard focus visible. Announce status politely and pair color with text. Aim for WCAG AA contrast. Use 150–250ms transitions and honor reduced motion. Avoid heavy shadows, glass panels, marketing gradients, repetitive cards, fabricated metrics and decorative controls.
+
+## Authentication screens
+
+At 1024px and wider, use an ivory 48% form column with a 432px maximum form width and a forest 52% illustration column. Keep the brand statement below the dial. On smaller screens replace the dial with a compact pulse trace next to the logo. Allow natural page scrolling for the on-screen keyboard.
+
+Use 52px fields and actions, persistent labels, 44px visibility controls, visible keyboard focus, linked field errors and one inline submission error. The checklist uses circles and checks as well as color. It reports policy compliance, not estimated password strength. Keep transitions short and respect reduced motion.

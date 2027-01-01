@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/providers/auth-provider";
 import "./globals.css";
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -12,8 +13,8 @@ const manrope = localFont({
   variable: "--manrope",
 });
 export const metadata = {
-  title: "WorkPulse | System preview",
-  description: "WorkPulse HR and attendance service connection.",
+  title: "WorkPulse | People & attendance",
+  description: "Manage your WorkPulse account.",
 };
 export default function RootLayout({
   children,
@@ -23,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable + " " + manrope.variable}>
       <body>
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <Toaster theme="light" />
       </body>
     </html>
