@@ -249,7 +249,7 @@
           }
         },
         {
-          "name": "Update Employee",
+          "name": "Edit Employee",
           "request": {
             "method": "PATCH",
             "url": "{{baseUrl}}/employees/{{employeeId}}",

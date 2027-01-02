@@ -4,6 +4,8 @@ The Express backend owns four domain collections and a sequence counter in Atlas
 
 ### Employee numbering and directory indexes
 
+The directory applies numeric collation only when sorting employeeId. This keeps suffixes in numeric order as IDs grow beyond four digits. The unique employeeId index still enforces exact stored values. Numeric ordering can require a separate sort.
+
 The counters collection uses MongoDB's unique string _id for the employee sequence. Its employee document contains a numeric sequence. Before each allocation, the server scans canonical EMP- IDs (including inactive users), raises the sequence to at least the highest numeric suffix with $max and atomically reserves the next number with $inc. Never lower the counter, including after failed inserts or deactivation. Back it up with users. See [employee lifecycle](EMPLOYEE_MANAGEMENT.md).
 
 The users collection keeps unique normalized email and partial unique employeeId indexes. The compound indexes on (role, isActive) and (role, createdAt descending, _id descending) support status filters and default directory ordering. Arbitrary case-insensitive substring matching can scan records. Index initialization remains additive.

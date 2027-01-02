@@ -6,6 +6,8 @@ Administrators can manage employee accounts through the REST API. Planned work i
 
 ## Part 06 employee API
 
+If login fails, check [health](http://localhost:5000/api/health) and [readiness](http://localhost:5000/api/ready) first. Health checks Express. Readiness pings MongoDB. With both returning 200, use Admin login and Current user in the same Postman cookie jar to verify the session. A 401 from a fresh browser session is expected before login.
+
 See the [employee workflow and Part 07 contracts](docs/EMPLOYEE_MANAGEMENT.md). Sign in with Admin login in the [Postman collection](docs/postman/WorkPulse.postman_collection.json), then use Employee Management. Create and reset return temporary credentials once. Keep these private. The employee UI remains a placeholder.
 
 Run `npm run test` from the root. Employee management tests always use a temporary MongoDB instance, even when MONGODB_TEST_URI is set.

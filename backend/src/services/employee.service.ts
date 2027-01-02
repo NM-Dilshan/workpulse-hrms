@@ -122,12 +122,15 @@ export async function list(q: ListQuery) {
       : {}),
   };
   const direction = sortOrder === "asc" ? 1 : -1;
+  const pageQuery = User.find(filter, fields)
+    .sort({ [sortBy]: direction, _id: direction })
+    .skip((page - 1) * limit)
+    .limit(limit);
+  // Keep EMP-10000 after EMP-9999 when the numeric suffix grows.
+  if (sortBy === "employeeId")
+    pageQuery.collation({ locale: "en", numericOrdering: true });
   const [users, totalItems] = await Promise.all([
-    User.find(filter, fields)
-      .sort({ [sortBy]: direction, _id: direction })
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .lean(),
+    pageQuery.lean(),
     User.countDocuments(filter),
   ]);
   const totalPages = Math.ceil(totalItems / limit);

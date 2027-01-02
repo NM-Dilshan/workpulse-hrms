@@ -159,6 +159,8 @@ Restricted users receive HTTP 403 with `{"success":false,"code":"PASSWORD_CHANGE
 
 ## Employee management
 
+Use `GET /api/employees?sortBy=employeeId&sortOrder=asc` for ascending employee numbers. EMP-9999 precedes EMP-10000 across page boundaries. Use the returned `id` for profile and mutation URLs.
+
 See the [complete request, response and error contracts](EMPLOYEE_MANAGEMENT.md). All nine operations require an unrestricted ADMIN cookie. Use the same mutation headers as authentication. All responses use no-store.
 
 | Method | Path relative to /api | Input |

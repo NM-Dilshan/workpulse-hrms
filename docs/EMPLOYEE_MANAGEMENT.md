@@ -121,7 +121,7 @@ The existing generator uses cryptographic randomInt to choose 20 characters and 
 | sortBy | fullName, employeeId, email, department, designation, createdAt | createdAt |
 | sortOrder | asc, desc | desc |
 
-The offset is (page − 1) × limit. The total number of pages is rounded up. Matching no employees gives an empty array and zero total pages. Results use _id as a stable tie breaker. String sorting uses MongoDB's default lexical order. The list and count are separate reads and may briefly differ during concurrent changes. Substring matching, the legacy ID scan and large offsets suit a small directory. Larger deployments should consider indexed search, a one-time counter migration and cursor pagination.
+The offset is (page − 1) × limit. The total number of pages is rounded up. Matching no employees gives an empty array and zero total pages. Results use _id as a stable tie breaker. Employee IDs sort numerically by suffix, so EMP-9999 precedes EMP-10000 in ascending order. Other strings use MongoDB's default lexical order. The list and count are separate reads and may briefly differ during concurrent changes. Substring matching, the legacy ID scan and large offsets suit a small directory. Larger deployments should consider indexed search, a one-time counter migration and cursor pagination.
 
 The department selector includes inactive employees, merges case and whitespace variants and sorts labels. The summary excludes administrators. Only active employees with mustChangePassword count toward pendingPasswordChanges. All statistics are zero for an empty directory.
 

@@ -190,6 +190,46 @@ test("administrator and employee lifecycle through HTTP", async () => {
   ).toBeTruthy();
 }, 30000);
 
+test("employee ID sorting follows numeric order across pages after 9999", async () => {
+  await fixture("EMP-10000");
+  await fixture("EMP-9999");
+  const query = "?sortBy=employeeId&limit=1";
+  const first = await get(query + "&sortOrder=asc").expect(200);
+  const second = await get(query + "&sortOrder=asc&page=2").expect(200);
+  const descending = await get(query + "&sortOrder=desc").expect(200);
+  expect(first.body.data.employees[0].employeeId).toBe("EMP-9999");
+  expect(second.body.data.employees[0].employeeId).toBe("EMP-10000");
+  expect(descending.body.data.employees[0].employeeId).toBe("EMP-10000");
+});
+
+test("concurrent deactivation revokes once and reactivation preserves first login", async () => {
+  const { employee, credentials } = (await create().expect(201)).body.data;
+  const path = "/" + employee.id;
+  const signIn = () => login(input.email, credentials.temporaryPassword).expect(200);
+  const old = cookie(await signIn());
+  const results = await Promise.all([
+    patch(path + "/deactivate").expect(200),
+    patch(path + "/deactivate").expect(200),
+  ]);
+  for (const result of results) {
+    safe(result);
+    expect(result.body.data.employee.isActive).toBe(false);
+  }
+  const restored = await patch(path + "/reactivate").expect(200);
+  safe(restored);
+  expect(restored.body.data.employee).toMatchObject({
+    isActive: true,
+    mustChangePassword: true,
+    employeeId: employee.employeeId,
+    deactivatedAt: null,
+  });
+  expect((await User.findById(employee.id).orFail()).tokenVersion).toBe(1);
+  await me(old).expect(401);
+  const fresh = cookie(await signIn());
+  const denied = await api.get(base).set("Cookie", fresh).expect(403);
+  expect(denied.body.code).toBe("PASSWORD_CHANGE_REQUIRED");
+});
+
 test("sequential allocations never recycle inactive IDs", async () => {
   const first = (await create().expect(201)).body.data.employee;
   await patch("/" + first.id + "/deactivate").expect(200);

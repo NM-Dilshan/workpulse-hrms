@@ -2,6 +2,8 @@
 
 ## Employee management
 
+Concurrent deactivation requests check the current active state and session version in the database write. Only the first transition revokes sessions. A second request reads the resulting state. Reactivation preserves any outstanding first-login requirement.
+
 Express mounts employee.routes.ts at /api/employees behind global CSRF checks. The router applies protect("ADMIN") once before all handlers and registers summary and departments before :id. Controllers validate bodies, query parameters and IDs with employee.validator.ts. The service restricts every target to EMPLOYEE, projects public data, checks open attendance and uses conditional updates for account changes. MongoDB unique indexes arbitrate competing inserts. Email changes, password resets and deactivation increment tokenVersion in the same write as the change.
 
 The employee counter is independent of the four domain collections. A failed insert may consume a number. See [lifecycle, concurrency and Part 07 contract](EMPLOYEE_MANAGEMENT.md) for details and the required Part 08 attendance coordination.
