@@ -1,6 +1,38 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
+.rail {
+  @apply flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors duration-200;
+}
+.rail svg {
+  @apply size-5 shrink-0;
+}
+.sidebar .rail {
+  @apply text-white/85 hover:bg-primary-hover hover:text-white;
+}
+.sidebar .rail[aria-current],
+.dock[aria-current] {
+  @apply bg-lime font-semibold text-primary;
+}
+.sidebar[data-compact="true"] > div:first-child {
+  flex-direction: column;
+}
+.sidebar[data-compact="true"] .rail {
+  justify-content: center;
+}
+.sidebar[data-compact="true"] .rail span {
+  display: none;
+}
+.dock {
+  @apply flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg text-[11px] font-medium;
+}
+.sidebar :focus-visible,
+.dock:focus-visible {
+  outline-color: white;
+}
+#content > * {
+  @apply animate-in fade-in duration-200;
+}
 :root {
   --primary: #12372a;
   --primary-hover: #1b4938;

@@ -4,8 +4,8 @@
 - **Part 02** MongoDB Connection and Database Models — Complete
 - **Part 03** Authentication and Security Backend — Implementation and isolated verification complete. Administrator seeded by the user. Local startup requires a valid JWT_SECRET. See [authentication](AUTHENTICATION.md).
 - **Part 04** Login and Change Password UI — Complete. Verified in Chrome against isolated Express and MongoDB.
-- **Part 05** Application Layout and Navigation — Pending
-- **Part 06** Employee Management APIs — Pending
+- **Part 05** Application Layout and Navigation — Complete. Verified both workspaces in Chrome at seven widths with isolated Express and MongoDB. Temporary module routes are tracked in the README.
+- **Part 06** Employee Management APIs — Complete. Nine admin-only endpoints verified with isolated MongoDB and Supertest. See [employee management](EMPLOYEE_MANAGEMENT.md).
 - **Part 07** Employee Management UI — Pending
 - **Part 08** Attendance Management APIs — Pending
 - **Part 09** Employee Dashboard and Live Attendance — Pending

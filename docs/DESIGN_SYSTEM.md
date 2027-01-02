@@ -1,5 +1,11 @@
 # WorkPulse design system
 
+## Authenticated workspace
+
+At 1024px and up, float a sticky forest sidebar 16px from the edges. Keep its 256px width or collapse to 80px with Ctrl+B or Cmd+B outside editable fields. Use lime for the current link and show tooltips for compact icons. Below 1024px, switch to a compact brand header, safe-area bottom navigation and a More sheet. Keep account actions reachable from the initials menu at every width.
+
+Use a soft lime greeting panel with a pulse trace crossing a minute dial. Separate quick links with fine rules. Reserve the large avatar for account pages and omit missing profile details. Keep the clock tabular and silent to screen readers between focus changes.
+
 The W pulse mark, fine time ticks and connected intervals express the rhythm of a working day. Use primary.svg on light surfaces, dark-background.svg on forest and compact.svg at small sizes. The authentication dial illustrates work intervals. Its rotating hand is decorative.
 
 ## Tokens

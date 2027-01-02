@@ -2,7 +2,13 @@
 
 A mini HR and smart attendance system for the LessTaxi Software Engineer Trainee assignment. Part 01 provides the design preview, API connectivity check, UI library and engineering setup.
 
-Planned work includes administrator-managed accounts, multi-session attendance, personal history, reports, optional geofencing, remote approvals, notifications and exports. See the [16 phases](docs/PROJECT_PROGRESS.md).
+Administrators can manage employee accounts through the REST API. Planned work includes the employee directory UI, multi-session attendance, personal history, reports, optional geofencing, remote approvals, notifications and exports. See the [16 phases](docs/PROJECT_PROGRESS.md).
+
+## Part 06 employee API
+
+See the [employee workflow and Part 07 contracts](docs/EMPLOYEE_MANAGEMENT.md). Sign in with Admin login in the [Postman collection](docs/postman/WorkPulse.postman_collection.json), then use Employee Management. Create and reset return temporary credentials once. Keep these private. The employee UI remains a placeholder.
+
+Run `npm run test` from the root. Employee management tests always use a temporary MongoDB instance, even when MONGODB_TEST_URI is set.
 
 ## Local setup
 
@@ -58,8 +64,14 @@ Set NEXT_PUBLIC_API_URL in frontend/.env.local if Express is not at http://local
 | / | Resolve the current session and redirect |
 | /login | Shared sign-in for both roles |
 | /change-password | Mandatory first login or voluntary password change |
-| /admin/dashboard | Temporary administrator welcome |
-| /employee/dashboard | Temporary employee welcome |
+| /admin/dashboard | Administrator overview |
+| /employee/dashboard | Employee overview |
 | /unauthorized | Access restriction and safe return |
 
 For isolated browser verification, run npm run build and then node tests/auth-browser.cjs from the root with Chrome installed and ports 3000 and 5000 available. Use the default API URL. The script starts a production Next.js instance, Express and temporary MongoDB, generates disposable credentials and writes screenshots under ignored test-results/auth. It stops its servers on completion. MONGOMS_SYSTEM_BINARY can point to a local compatible mongod.
+
+## Part 05 workspace
+
+Use Ctrl+B or Cmd+B to toggle the desktop sidebar. On smaller screens use More in the bottom bar. The profile menu opens the read-only /admin/account or /employee/profile page, password change or all-device sign-out confirmation. The clock defaults to Asia/Colombo. Set NEXT_PUBLIC_APP_TIMEZONE to match APP_TIMEZONE before building if you change the business timezone.
+
+Temporary destinations under /admin are employees, attendance, reports, requests and office-settings. Under /employee they are attendance, history and requests. Replace each Module page when its feature ships. Both dashboards provide navigation only until the attendance and analytics phases.

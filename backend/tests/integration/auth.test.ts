@@ -1,4 +1,5 @@
 import request from "supertest";
+import { headers, cookie } from "../helpers/auth";
 import express from "express";
 import cookieParser from "cookie-parser";
 import jwt from "jsonwebtoken";
@@ -29,7 +30,6 @@ const change = {
   newPassword: replacement,
   confirmPassword: replacement,
 };
-const headers = { Origin: env.CLIENT_URL, "X-WorkPulse-Request": "1" };
 const path = "/api/auth";
 let api = request(createApp());
 beforeEach(() => {
@@ -38,8 +38,6 @@ beforeEach(() => {
 const post = (endpoint: string) => api.post(path + endpoint).set(headers);
 const login = (address: string, secret = password) =>
   post("/login").send({ email: address, password: secret });
-const cookie = (response: request.Response): string =>
-  response.headers["set-cookie"][0].split(";")[0];
 const me = (session: string) => api.get(path + "/me").set("Cookie", session);
 const update = (session: string, body: object = change) =>
   api

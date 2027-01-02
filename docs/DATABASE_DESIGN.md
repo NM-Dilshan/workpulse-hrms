@@ -1,6 +1,12 @@
 # WorkPulse database design
 
-The Express backend owns the four Mongoose collections in Atlas database `workpulse_db`. Each document has an ObjectId _id and automatic createdAt and updatedAt dates. Strict schemas reject unknown properties. References are ObjectIds, not foreign key constraints.
+The Express backend owns four domain collections and a sequence counter in Atlas database `workpulse_db`. Domain documents have an ObjectId _id and automatic createdAt and updatedAt dates. Strict domain schemas reject unknown properties. References are ObjectIds.
+
+### Employee numbering and directory indexes
+
+The counters collection uses MongoDB's unique string _id for the employee sequence. Its employee document contains a numeric sequence. Before each allocation, the server scans canonical EMP- IDs (including inactive users), raises the sequence to at least the highest numeric suffix with $max and atomically reserves the next number with $inc. Never lower the counter, including after failed inserts or deactivation. Back it up with users. See [employee lifecycle](EMPLOYEE_MANAGEMENT.md).
+
+The users collection keeps unique normalized email and partial unique employeeId indexes. The compound indexes on (role, isActive) and (role, createdAt descending, _id descending) support status filters and default directory ordering. Arbitrary case-insensitive substring matching can scan records. Index initialization remains additive.
 
 ```mermaid
 erDiagram

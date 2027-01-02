@@ -153,6 +153,22 @@ Send the mutation headers and an empty JSON object `{}`. Include the session coo
 { "success": true, "message": "Logout successful" }
 ```
 
-### Future protected routes
+### Protected routes
 
-Restricted users receive HTTP 403 with `{"success":false,"code":"PASSWORD_CHANGE_REQUIRED","message":"Please change your temporary password before continuing."}`. An incorrect role returns HTTP 403. No business or public registration routes are exposed in this phase.
+Restricted users receive HTTP 403 with `{"success":false,"code":"PASSWORD_CHANGE_REQUIRED","message":"Please change your temporary password before continuing."}`. An incorrect role returns HTTP 403. Registration is administrator-only.
+
+## Employee management
+
+See the [complete request, response and error contracts](EMPLOYEE_MANAGEMENT.md). All nine operations require an unrestricted ADMIN cookie. Use the same mutation headers as authentication. All responses use no-store.
+
+| Method | Path relative to /api | Input |
+| --- | --- | --- |
+| POST | /employees | fullName, email, phone, department, designation |
+| GET | /employees | page, limit, search, department, status, sortBy, sortOrder |
+| GET | /employees/summary | None |
+| GET | /employees/departments | None |
+| GET | /employees/:id | MongoDB id |
+| PATCH | /employees/:id | Nonempty subset of creation fields |
+| PATCH | /employees/:id/deactivate | {} |
+| PATCH | /employees/:id/reactivate | {} |
+| POST | /employees/:id/reset-password | {} |

@@ -4,8 +4,13 @@ import { env } from "../../src/config/env";
 import { ensureIndexes, disconnectDatabase } from "../../src/config/database";
 let memory: MongoMemoryServer | undefined;
 const name = "workpulse_test";
-export async function startTestDatabase() {
-  const uri = env.MONGODB_TEST_URI;
+export function startTestDatabase() {
+  return start(env.MONGODB_TEST_URI);
+}
+export function startTemporaryDatabase() {
+  return start(undefined);
+}
+async function start(uri: string | undefined) {
   if (
     process.env.NODE_ENV !== "test" ||
     (uri &&

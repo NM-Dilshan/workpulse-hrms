@@ -86,4 +86,6 @@ schema.index(
     partialFilterExpression: { employeeId: { $type: "string" } },
   },
 );
+schema.index({ role: 1, isActive: 1 });
+schema.index({ role: 1, createdAt: -1, _id: -1 });
 export const User = model("User", schema, "users");

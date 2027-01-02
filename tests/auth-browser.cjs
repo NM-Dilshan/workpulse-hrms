@@ -57,8 +57,8 @@ async function run() {
         mustChangePassword: i === 2,
         employeeId: "TEST-" + i,
         phone: "0771234567",
-        department: "Test",
-        designation: "Tester",
+        department: "Operations",
+        designation: "Team Coordinator",
         passwordHash,
       });
     }
@@ -201,7 +201,90 @@ async function run() {
       ),
     );
     await page.setViewportSize({ width: 1440, height: 900 });
-    await shot("welcome");
+    async function workspace(role) {
+      await responsive(role);
+      step = role + " drawer";
+      await button("Open profile menu").click();
+      const menu = page.getByRole("menu");
+      await menu.waitFor();
+      await shot(role + "-mobile-menu");
+      const bounds = await menu.boundingBox();
+      check(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 390);
+      await menu.getByText("Sign out").click();
+      await button("Cancel").click();
+      await page.locator("#profile-trigger:focus").waitFor();
+      await button("More").click();
+      await page.getByRole("dialog").waitFor();
+      await shot(role + "-drawer");
+      await page.keyboard.press("Escape");
+      await page.getByRole("dialog").waitFor({ state: "hidden" });
+      await button("More").click();
+      await page
+        .getByRole("dialog")
+        .getByText(/Requests/)
+        .click();
+      await at("/" + role + "/requests");
+      await page
+        .getByRole("navigation", { name: "Mobile navigation" })
+        .getByText("Overview")
+        .click();
+      await at("/" + role + "/dashboard");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      step = role + " sidebar";
+      await button("Collapse sidebar").click();
+      await button("Expand sidebar").waitFor();
+      await shot(role + "-collapsed");
+      await page.reload();
+      await button("Expand sidebar").waitFor();
+      await page.keyboard.press("Control+b");
+      await button("Collapse sidebar").waitFor();
+      const nav = page.getByRole("navigation", {
+        name: "Workspace navigation",
+      });
+      check(
+        !(await nav
+          .locator(
+            'a[href^="/' + (role === "admin" ? "employee" : "admin") + '/"]',
+          )
+          .count()),
+      );
+      for (const href of await nav
+        .locator('a[href^="/' + role + '/"]')
+        .evaluateAll((links) => links.map((link) => link.pathname))) {
+        step = href;
+        await nav.locator('a[href="' + href + '"]').click();
+        await at(href);
+        await nav
+          .locator('a[href="' + href + '"][aria-current=page]')
+          .waitFor();
+        await page.locator("[aria-label=Breadcrumb] a").first().click();
+        await at("/" + role + "/dashboard");
+      }
+      step = role + " profile";
+      await button("Open profile menu").focus();
+      await page.keyboard.press("Enter");
+      await page.getByRole("menu").waitFor();
+      await shot(role + "-menu");
+      await page.getByRole("menuitem").first().click();
+      await at(role === "admin" ? "/admin/account" : "/employee/profile");
+      await shot(role + "-account");
+      await button("Sign out").click();
+      await button("Cancel").waitFor();
+      await shot(role + "-logout");
+      await button("Cancel").click();
+      await page.getByRole("alertdialog").waitFor({ state: "hidden" });
+      await nav.getByText("Overview").click();
+      await at("/" + role + "/dashboard");
+    }
+    async function confirmLogout() {
+      if (page.viewportSize().width < 1024) await button("More").click();
+      await button("Sign out").click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Sign out" })
+        .click();
+    }
+    await workspace("admin");
     await page.reload();
     await at("/admin/dashboard");
     await go("/login");
@@ -211,7 +294,7 @@ async function run() {
     await at("/unauthorized");
     await page.getByText("Back to my dashboard").click();
     await at("/admin/dashboard");
-    await page.getByText("Change password", { exact: true }).click();
+    await page.getByText("Change Password", { exact: true }).click();
     await at("/change-password");
     await field("currentPassword").waitFor();
     await field("currentPassword").fill(secret);
@@ -221,7 +304,7 @@ async function run() {
     await at("/admin/dashboard");
     step = "logout failure and retry";
     await page.route("**/auth/logout", (r) => r.abort());
-    await button("Log out").click();
+    await confirmLogout();
     await button("Retry logout").waitFor();
     await page.unroute("**/auth/logout");
     await button("Retry logout").click();
@@ -233,6 +316,7 @@ async function run() {
     step = "employee";
     await login("employee", secret);
     await at("/employee/dashboard");
+    await workspace("employee");
     await go("/admin/dashboard");
     await at("/unauthorized");
     await button("Log out").click();
@@ -258,13 +342,14 @@ async function run() {
     await at("/employee/dashboard");
     await page.reload();
     await at("/employee/dashboard");
-    await button("Log out").click();
+    await confirmLogout();
     await at("/login");
     step = "expired session";
+    await page.setViewportSize({ width: 1280, height: 800 });
     await login("first", nextSecret);
     await at("/employee/dashboard");
     await page.context().clearCookies();
-    await page.getByText("Change password", { exact: true }).click();
+    await page.getByText("Change Password", { exact: true }).click();
     await at("/change-password");
     await field("currentPassword").fill(nextSecret);
     await field("newPassword").fill(secret);

@@ -1,5 +1,6 @@
 import { ready } from "./routes/ready";
 import { authRoutes } from "./routes/auth.routes";
+import { employeeRoutes } from "./routes/employee.routes";
 import { csrfProtection } from "./middleware/csrfProtection";
 import express from "express";
 import cors from "cors";
@@ -14,7 +15,7 @@ export function createApp() {
   if (env.TRUST_PROXY_HOPS) app.set("trust proxy", env.TRUST_PROXY_HOPS);
   app.use(helmet());
   app.use(cors({ origin: [env.CLIENT_URL], credentials: true }));
-  app.use("/api/auth", (_req, res, next) => {
+  app.use(["/api/auth", "/api/employees"], (_req, res, next) => {
     res.set("Cache-Control", "no-store");
     next();
   });
@@ -22,6 +23,7 @@ export function createApp() {
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
   app.use("/api/auth", authRoutes());
+  app.use("/api/employees", employeeRoutes());
   app.use("/api/health", health);
   app.get("/api/ready", ready);
   app.use((_req, _res, next) =>

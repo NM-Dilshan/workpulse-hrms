@@ -31,6 +31,10 @@
     {
       "key": "newPassword",
       "value": ""
+    },
+    {
+      "key": "employeeId",
+      "value": ""
     }
   ],
   "item": [
@@ -177,6 +181,210 @@
           }
         }
       }
+    },
+    {
+      "name": "Employee Management",
+      "description": "Run Admin login with cookies enabled. Set employeeEmail locally to kasun@example.org and copy data.employee.id into employeeId after creation. Keep credentials private. Do not save example responses.",
+      "item": [
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/employees",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origin}}"
+              },
+              {
+                "key": "X-WorkPulse-Request",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Kasun Perera\",\n  \"email\": \"{{employeeEmail}}\",\n  \"phone\": \"0771234567\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Software Engineer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees?page=1&limit=10&sortBy=createdAt&sortOrder=desc",
+            "header": []
+          }
+        },
+        {
+          "name": "Search Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees?search=kasun",
+            "header": []
+          }
+        },
+        {
+          "name": "Filter Employees",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees?department=Engineering&status=active",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Employee Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees/{{employeeId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/employees/{{employeeId}}",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origin}}"
+              },
+              {
+                "key": "X-WorkPulse-Request",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"Product Engineering\",\n  \"designation\": \"Associate Software Engineer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Deactivate Employee",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/employees/{{employeeId}}/deactivate",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origin}}"
+              },
+              {
+                "key": "X-WorkPulse-Request",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reactivate Employee",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/employees/{{employeeId}}/reactivate",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origin}}"
+              },
+              {
+                "key": "X-WorkPulse-Request",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reset Employee Password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/employees/{{employeeId}}/reset-password",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origin}}"
+              },
+              {
+                "key": "X-WorkPulse-Request",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get Departments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees/departments",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Employee Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/employees/summary",
+            "header": []
+          }
+        }
+      ]
     }
   ]
 }

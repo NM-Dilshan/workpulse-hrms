@@ -2,14 +2,16 @@ import type { ErrorRequestHandler } from "express";
 import { AppError } from "../utils/AppError";
 import mongoose from "mongoose";
 
-function conflict(error: object) {
+function conflict(error: object, employeeRoute: boolean) {
   const pattern = "keyPattern" in error ? error.keyPattern : null;
   const keys =
     pattern && typeof pattern === "object" ? Object.keys(pattern) : [];
   if (keys.length === 1) {
     switch (keys[0]) {
       case "email":
-        return "An employee with this email already exists";
+        return employeeRoute
+          ? "An account with this email already exists"
+          : "An employee with this email already exists";
       case "employeeId":
         return "Employee ID already exists";
       case "employee":
@@ -20,7 +22,7 @@ function conflict(error: object) {
 }
 export const handleError: ErrorRequestHandler = (
   error: unknown,
-  _req,
+  req,
   res,
   next,
 ) => {
@@ -39,7 +41,10 @@ export const handleError: ErrorRequestHandler = (
     "code" in error &&
     error.code === 11000
   )
-    failure = new AppError(409, conflict(error));
+    failure = new AppError(
+      409,
+      conflict(error, req.originalUrl.startsWith("/api/employees")),
+    );
   else if (
     error instanceof Error &&
     [
